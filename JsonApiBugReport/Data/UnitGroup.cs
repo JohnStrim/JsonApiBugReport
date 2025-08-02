@@ -43,6 +43,6 @@ public class UnitGroup : Identifiable<int>
     [ForeignKey(nameof(UpdatedById))]
     public virtual User UpdatedBy { get; set; }
 
-    [HasMany(Capabilities = HasManyCapabilities.AllowView | HasManyCapabilities.AllowFilter | HasManyCapabilities.AllowInclude)]
+    [HasMany(DisablePagination = true, Capabilities = HasManyCapabilities.AllowView | HasManyCapabilities.AllowFilter | HasManyCapabilities.AllowInclude)]
     public virtual ICollection<Unit> Units { get; set; }
 }
